@@ -77,15 +77,15 @@ public sealed partial class MainWindow : Window, INotifyPropertyChanged
         {
             await ShowDialogAsync(new ContentDialog
             {
-                Title = "WinDV command line",
+                Title = "WinDV 命令行",
                 Content = new TextBlock
                 {
-                    Text = "Usage:\n\n    WinDV capture [-exit] [[HH:]MI:]SS[.ss] filename\n\n" +
-                           "    WinDV record [-exit] filename [filename ...]",
+                    Text = "用法：\n\n    WinDV capture [-exit] [[HH:]MI:]SS[.ss] 文件名\n\n" +
+                           "    WinDV record [-exit] 文件名 [文件名 ...]",
                     FontFamily = new FontFamily("Cascadia Mono,Consolas"),
                     IsTextSelectionEnabled = true,
                 },
-                CloseButtonText = "Close",
+                CloseButtonText = "关闭",
             });
             await ShutdownAndCloseAsync(saveSettings: false); // as before: a usage error changes nothing
             return;
@@ -308,7 +308,7 @@ public sealed partial class MainWindow : Window, INotifyPropertyChanged
     private async void BrowseCapture_Click(object sender, RoutedEventArgs e)
     {
         var picker = new FileSavePicker { SuggestedStartLocation = PickerLocationId.VideosLibrary };
-        picker.FileTypeChoices.Add("AVI video", [".avi"]);
+        picker.FileTypeChoices.Add("AVI 视频", [".avi"]);
         string current = ViewModel.CaptureFile.Trim();
         picker.SuggestedFileName = current.Length > 0 ? Path.GetFileName(current) : "capture";
         InitializeWithWindow.Initialize(picker, _hwnd);
@@ -362,7 +362,7 @@ public sealed partial class MainWindow : Window, INotifyPropertyChanged
         if (e.DataView.Contains(StandardDataFormats.StorageItems))
         {
             e.AcceptedOperation = DataPackageOperation.Link;
-            e.DragUIOverride.Caption = ViewModel.IsCaptureTool ? "Save captures here" : "Record to tape";
+            e.DragUIOverride.Caption = ViewModel.IsCaptureTool ? "将采集内容保存到此处" : "录制到磁带";
         }
     }
 

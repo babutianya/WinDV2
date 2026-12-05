@@ -39,24 +39,24 @@
             <!-- Mode switch and window-level actions -->
             <Grid>
                 <SelectorBar x:Name="ToolSelector" SelectionChanged="ToolSelector_SelectionChanged">
-                    <SelectorBarItem x:Name="CaptureItem" Text="Capture from tape">
+                    <SelectorBarItem x:Name="CaptureItem" Text="从磁带采集">
                         <SelectorBarItem.Icon>
                             <FontIcon Glyph="&#xE714;" />
                         </SelectorBarItem.Icon>
                     </SelectorBarItem>
-                    <SelectorBarItem x:Name="RecordItem" Text="Record to tape">
+                    <SelectorBarItem x:Name="RecordItem" Text="录制到磁带">
                         <SelectorBarItem.Icon>
                             <FontIcon Glyph="&#xE898;" />
                         </SelectorBarItem.Icon>
                     </SelectorBarItem>
                 </SelectorBar>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4">
-                    <Button Style="{StaticResource SubtleButtonStyle}" Click="Settings_Click" AutomationProperties.Name="Settings"
-                            ToolTipService.ToolTip="Settings">
+                    <Button Style="{StaticResource SubtleButtonStyle}" Click="Settings_Click" AutomationProperties.Name="设置"
+                            ToolTipService.ToolTip="设置">
                         <FontIcon Glyph="&#xE713;" FontSize="16" />
                     </Button>
-                    <Button Style="{StaticResource SubtleButtonStyle}" Click="About_Click" AutomationProperties.Name="About WinDV"
-                            ToolTipService.ToolTip="About WinDV">
+                    <Button Style="{StaticResource SubtleButtonStyle}" Click="About_Click" AutomationProperties.Name="关于 WinDV"
+                            ToolTipService.ToolTip="关于 WinDV">
                         <FontIcon Glyph="&#xE946;" FontSize="16" />
                     </Button>
                 </StackPanel>
@@ -70,7 +70,7 @@
                         IsHitTestVisible="False"
                         Visibility="{x:Bind local:Ui.Show(ViewModel.ShowsPlaceholder), Mode=OneWay}">
                 <FontIcon Glyph="&#xE714;" FontSize="40" Foreground="#80FFFFFF" />
-                <TextBlock Text="No picture" Foreground="#B0FFFFFF" HorizontalAlignment="Center" />
+                <TextBlock Text="暂无画面" Foreground="#B0FFFFFF" HorizontalAlignment="Center" />
             </StackPanel>
 
             <!-- Transport. Volume/mute live here, not over the preview: that border
@@ -87,45 +87,45 @@
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="{x:Bind ViewModel.Timecode, Mode=OneWay}"
                                    FontFamily="Cascadia Mono,Consolas" FontSize="30" FontWeight="SemiBold"
-                                   AutomationProperties.Name="Position" />
+                                   AutomationProperties.Name="磁带位置" />
                         <TextBlock Text="{x:Bind ViewModel.RecordedAt, Mode=OneWay}"
                                    Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   ToolTipService.ToolTip="When this scene was recorded (from the tape)" />
+                                   ToolTipService.ToolTip="此片段在磁带上的录制时间" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                         <Button Content="&#xEB9E;" Command="{x:Bind ViewModel.RewindCommand}"
                                 Style="{x:Bind local:Ui.TransportStyle(ViewModel.IsGoingBackward), Mode=OneWay}"
-                                ToolTipService.ToolTip="Rewind (Ctrl+Left)" AutomationProperties.Name="Rewind">
+                                ToolTipService.ToolTip="倒带 (Ctrl+Left)" AutomationProperties.Name="倒带">
                             <Button.KeyboardAccelerators>
                                 <KeyboardAccelerator Modifiers="Control" Key="Left" />
                             </Button.KeyboardAccelerators>
                         </Button>
                         <Button Content="&#xE768;" Command="{x:Bind ViewModel.PlayCommand}"
                                 Style="{x:Bind local:Ui.TransportStyle(ViewModel.IsPlaying), Mode=OneWay}"
-                                ToolTipService.ToolTip="Play (Ctrl+Space)" AutomationProperties.Name="Play">
+                                ToolTipService.ToolTip="播放 (Ctrl+Space)" AutomationProperties.Name="播放">
                             <Button.KeyboardAccelerators>
                                 <KeyboardAccelerator Modifiers="Control" Key="Space" />
                             </Button.KeyboardAccelerators>
                         </Button>
                         <Button Content="&#xE769;" Command="{x:Bind ViewModel.PauseCommand}"
                                 Style="{x:Bind local:Ui.TransportStyle(ViewModel.IsPaused), Mode=OneWay}"
-                                ToolTipService.ToolTip="Pause (Ctrl+P)" AutomationProperties.Name="Pause">
+                                ToolTipService.ToolTip="暂停 (Ctrl+P)" AutomationProperties.Name="暂停">
                             <Button.KeyboardAccelerators>
                                 <KeyboardAccelerator Modifiers="Control" Key="P" />
                             </Button.KeyboardAccelerators>
                         </Button>
                         <Button Content="&#xE71A;" Command="{x:Bind ViewModel.StopCommand}"
                                 Style="{StaticResource TransportButtonStyle}"
-                                ToolTipService.ToolTip="Stop (Esc)" AutomationProperties.Name="Stop">
+                                ToolTipService.ToolTip="停止 (Esc)" AutomationProperties.Name="停止">
                             <Button.KeyboardAccelerators>
                                 <KeyboardAccelerator Key="Escape" />
                             </Button.KeyboardAccelerators>
                         </Button>
                         <Button Content="&#xEB9D;" Command="{x:Bind ViewModel.FastForwardCommand}"
                                 Style="{x:Bind local:Ui.TransportStyle(ViewModel.IsGoingForward), Mode=OneWay}"
-                                ToolTipService.ToolTip="Fast forward (Ctrl+Right)" AutomationProperties.Name="Fast forward">
+                                ToolTipService.ToolTip="快进 (Ctrl+Right)" AutomationProperties.Name="快进">
                             <Button.KeyboardAccelerators>
                                 <KeyboardAccelerator Modifiers="Control" Key="Right" />
                             </Button.KeyboardAccelerators>
@@ -136,8 +136,8 @@
                         <Button Command="{x:Bind ViewModel.RecCommand}"
                                 Style="{x:Bind local:Ui.RecStyle(ViewModel.IsCapturing), Mode=OneWay}"
                                 Visibility="{x:Bind local:Ui.Show(ViewModel.IsCaptureTool), Mode=OneWay}"
-                                ToolTipService.ToolTip="Start / stop capturing to disk (Ctrl+R)"
-                                AutomationProperties.Name="Capture to disk">
+                                ToolTipService.ToolTip="开始/停止采集到磁盘 (Ctrl+R)"
+                                AutomationProperties.Name="采集到磁盘">
                             <Button.KeyboardAccelerators>
                                 <KeyboardAccelerator Modifiers="Control" Key="R" />
                             </Button.KeyboardAccelerators>
@@ -151,7 +151,7 @@
                         <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right"
                                     Visibility="{x:Bind local:Ui.Show(ViewModel.IsRecordingToTape), Mode=OneWay}">
                             <Ellipse Width="12" Height="12" Fill="{ThemeResource RecBrush}" VerticalAlignment="Center" />
-                            <TextBlock Text="Recording to tape" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            <TextBlock Text="正在录制到磁带" VerticalAlignment="Center" FontWeight="SemiBold" />
                         </StackPanel>
                     </StackPanel>
                 </Grid>
@@ -173,21 +173,21 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="Camcorder" VerticalAlignment="Center" />
+                        <TextBlock Text="摄像机" VerticalAlignment="Center" />
                         <ComboBox x:Name="CaptureDeviceBox" Grid.Column="1" HorizontalAlignment="Stretch"
                                   ItemsSource="{x:Bind ViewModel.Devices}"
                                   SelectedItem="{x:Bind ViewModel.CaptureDevice, Mode=OneWay}"
                                   SelectionChanged="CaptureDevice_SelectionChanged"
-                                  PlaceholderText="No DV device found" />
+                                  PlaceholderText="未找到 DV 设备" />
                         <Button Grid.Column="2" Command="{x:Bind ViewModel.RefreshDevicesCommand}"
-                                ToolTipService.ToolTip="Look for devices again" AutomationProperties.Name="Refresh devices">
+                                ToolTipService.ToolTip="重新搜索设备" AutomationProperties.Name="刷新设备">
                             <FontIcon Glyph="&#xE72C;" FontSize="14" />
                         </Button>
-                        <TextBlock Grid.Row="1" Text="Save to" VerticalAlignment="Center" />
+                        <TextBlock Grid.Row="1" Text="保存到" VerticalAlignment="Center" />
                         <TextBox Grid.Row="1" Grid.Column="1"
                                  Text="{x:Bind ViewModel.CaptureFile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 PlaceholderText="Folder and name for captured files, e.g. D:\Video\Holiday" />
-                        <Button Grid.Row="1" Grid.Column="2" Content="Browse..." Click="BrowseCapture_Click" />
+                                 PlaceholderText="采集文件的文件夹和名称，例如 D:\Video\Holiday" />
+                        <Button Grid.Row="1" Grid.Column="2" Content="浏览..." Click="BrowseCapture_Click" />
                     </Grid>
 
                     <!-- Record: files -> camcorder -->
@@ -202,19 +202,19 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="AVI files" VerticalAlignment="Center" />
+                        <TextBlock Text="AVI 文件" VerticalAlignment="Center" />
                         <TextBox Grid.Column="1"
                                  Text="{x:Bind ViewModel.RecordFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 PlaceholderText="Drop DV AVI files here, or browse (separate several with |)" />
-                        <Button Grid.Column="2" Content="Browse..." Click="BrowseRecord_Click" />
-                        <TextBlock Grid.Row="1" Text="Camcorder" VerticalAlignment="Center" />
+                                 PlaceholderText="将 DV AVI 文件拖到此处，或点击浏览（多个文件请用 | 分隔）" />
+                        <Button Grid.Column="2" Content="浏览..." Click="BrowseRecord_Click" />
+                        <TextBlock Grid.Row="1" Text="摄像机" VerticalAlignment="Center" />
                         <ComboBox x:Name="RecordDeviceBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch"
                                   ItemsSource="{x:Bind ViewModel.Devices}"
                                   SelectedItem="{x:Bind ViewModel.RecordDevice, Mode=OneWay}"
                                   SelectionChanged="RecordDevice_SelectionChanged"
-                                  PlaceholderText="No DV device found" />
+                                  PlaceholderText="未找到 DV 设备" />
                         <Button Grid.Row="1" Grid.Column="2" Command="{x:Bind ViewModel.RefreshDevicesCommand}"
-                                ToolTipService.ToolTip="Look for devices again" AutomationProperties.Name="Refresh devices">
+                                ToolTipService.ToolTip="重新搜索设备" AutomationProperties.Name="刷新设备">
                             <FontIcon Glyph="&#xE72C;" FontSize="14" />
                         </Button>
                     </Grid>
@@ -234,7 +234,7 @@
                                     Command="{x:Bind ViewModel.InstallUpdateCommand}"
                                     Visibility="{x:Bind local:Ui.Show(ViewModel.IsInstalledCopy), Mode=OneWay}"
                                     Style="{StaticResource AccentButtonStyle}" />
-                            <HyperlinkButton Content="View on GitHub" NavigateUri="{x:Bind ViewModel.UpdateUri, Mode=OneWay}" />
+                            <HyperlinkButton Content="在 GitHub 上查看" NavigateUri="{x:Bind ViewModel.UpdateUri, Mode=OneWay}" />
                         </StackPanel>
                     </InfoBar.Content>
                 </InfoBar>
@@ -259,7 +259,7 @@
                                    Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                         <StackPanel Orientation="Horizontal" Spacing="6"
                                     Visibility="{x:Bind local:Ui.ShowText(ViewModel.DiskText), Mode=OneWay}"
-                                    ToolTipService.ToolTip="Free space where captures are saved, and roughly how much DV video fits. Capture stops by itself, with the file saved, if the disk gets nearly full.">
+                                    ToolTipService.ToolTip="显示采集位置的剩余空间及大致可存储的 DV 视频时长。磁盘空间不足时会自动停止采集并保存文件。">
                             <FontIcon Glyph="&#xEDA2;" FontSize="14"
                                       Foreground="{x:Bind local:Ui.DiskBrush(ViewModel.IsDiskLow), Mode=OneWay}" />
                             <TextBlock Text="{x:Bind ViewModel.DiskText, Mode=OneWay}"
@@ -267,8 +267,8 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
                                     Visibility="{x:Bind local:Ui.Show(ViewModel.IsQueueVisible), Mode=OneWay}"
-                                    ToolTipService.ToolTip="Frames waiting between the source and the destination">
-                            <TextBlock Text="Buffer" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    ToolTipService.ToolTip="等待从来源传送到目标位置的帧数">
+                            <TextBlock Text="缓冲区" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <ProgressBar Width="80" Maximum="100" Value="{x:Bind ViewModel.QueueFill, Mode=OneWay}"
                                          VerticalAlignment="Center" />
                         </StackPanel>
@@ -280,7 +280,7 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
                                     Visibility="{x:Bind local:Ui.ShowText(ViewModel.SignalText), Mode=OneWay}"
-                                    ToolTipService.ToolTip="Whether DV frames are arriving from the camcorder or files">
+                                    ToolTipService.ToolTip="是否正在从摄像机或文件接收 DV 帧">
                             <Ellipse Width="8" Height="8" VerticalAlignment="Center"
                                      Fill="{x:Bind local:Ui.SignalBrush(ViewModel.HasSignal), Mode=OneWay}" />
                             <TextBlock Text="{x:Bind ViewModel.SignalText, Mode=OneWay}"
@@ -288,8 +288,8 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
                                     Visibility="{x:Bind local:Ui.Show(ViewModel.IsCapturing), Mode=OneWay}"
-                                    ToolTipService.ToolTip="Frames written to the current file. It resets and a new file starts once it reaches the &quot;Max frames per file&quot; setting.">
-                            <TextBlock Text="File" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    ToolTipService.ToolTip="已写入当前文件的帧数。达到“每个文件的最大帧数”后计数会重置并开始新文件。">
+                            <TextBlock Text="文件" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <ProgressBar Width="80" Maximum="100" Value="{x:Bind ViewModel.FileFrameFill, Mode=OneWay}"
                                          VerticalAlignment="Center" />
                             <TextBlock Text="{x:Bind ViewModel.FileFrameText, Mode=OneWay}"
@@ -307,7 +307,7 @@
                         </Button>
                         <Slider Width="90" VerticalAlignment="Center" Minimum="0" Maximum="100"
                                 Value="{x:Bind ViewModel.PreviewVolume, Mode=TwoWay}"
-                                AutomationProperties.Name="Preview volume" />
+                                AutomationProperties.Name="预览音量" />
                     </StackPanel>
                 </Grid>
             </StackPanel>

@@ -22,7 +22,7 @@ public static class Ui
         ? new SolidColorBrush(Microsoft.UI.Colors.White)
         : (Brush)Application.Current.Resources["RecBrush"];
 
-    public static string RecLabel(bool capturing) => capturing ? "Stop REC" : "REC";
+    public static string RecLabel(bool capturing) => capturing ? "停止采集" : "REC";
 
     public static Brush DiskBrush(bool low) => (Brush)Application.Current.Resources[
         low ? "SystemFillColorCautionBrush" : "TextFillColorSecondaryBrush"];
@@ -32,9 +32,9 @@ public static class Ui
 
     public static string VolumeGlyph(bool muted) => muted ? "" : "";
 
-    public static string MuteButtonName(bool muted) => muted ? "Unmute" : "Mute";
+    public static string MuteButtonName(bool muted) => muted ? "取消静音" : "静音";
 
-    public static string UpdateNowLabel(bool isUpdating) => isUpdating ? "Downloading…" : "Update Now";
+    public static string UpdateNowLabel(bool isUpdating) => isUpdating ? "正在下载…" : "立即更新";
 
     public static string UpdateBarMessage(bool isInstalledCopy, bool isUpdating, string installError)
     {
@@ -45,11 +45,11 @@ public static class Ui
 
         if (isUpdating)
         {
-            return "Downloading the update…";
+            return "正在下载更新…";
         }
 
         return isInstalledCopy
-            ? "WinDV can download and install it for you, or get it from the release page yourself."
-            : "Get it from the release page. Your settings carry over.";
+            ? "WinDV 可以为您下载并安装更新，您也可以自行前往发布页面获取。"
+            : "请前往发布页面获取更新。您的设置会保留。";
     }
 }

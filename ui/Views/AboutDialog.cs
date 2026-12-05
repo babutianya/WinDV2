@@ -14,14 +14,14 @@ internal static class AboutDialog
         var text = new RichTextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
 
         var intro = new Paragraph();
-        intro.Inlines.Add(new Run { Text = "Capture DV video from a camcorder over FireWire, and record it back to tape." });
+        intro.Inlines.Add(new Run { Text = "通过 FireWire 从摄像机采集 DV 视频，也可以将视频录制回磁带。" });
         text.Blocks.Add(intro);
 
         var version = new Paragraph { Margin = new Thickness(0, 12, 0, 0) };
         version.Inlines.Add(new Run
         {
             Text = $"WinDV {typeof(AboutDialog).Assembly.GetName().Version?.ToString(3)} " +
-                   $"({(Environment.Is64BitProcess ? "64-bit" : "32-bit")}) by Makoto, 2026",
+                   $"({(Environment.Is64BitProcess ? "64 位" : "32 位")})，Makoto 制作，2026 年",
         });
         version.Inlines.Add(new LineBreak());
         version.Inlines.Add(Link(ProjectUrl, "github.com/mak0t0san/WinDV2"));
@@ -30,8 +30,8 @@ internal static class AboutDialog
         var thanks = new Paragraph { Margin = new Thickness(0, 12, 0, 0) };
         thanks.Inlines.Add(new Run
         {
-            Text = "With thanks to Petr Mourek, who wrote the original WinDV (2002-2003) and generously " +
-                   "shared its source. His capture engine is still the heart of this version. ",
+            Text = "感谢 Petr Mourek 编写了最初的 WinDV（2002–2003 年）并慷慨公开源代码。 " +
+                   "他的采集引擎至今仍是此版本的核心。 ",
         });
         thanks.Inlines.Add(Link(OriginalUrl, "windv.mourek.cz"));
         text.Blocks.Add(thanks);
@@ -39,15 +39,15 @@ internal static class AboutDialog
         var tips = new Paragraph { Margin = new Thickness(0, 12, 0, 0) };
         tips.Inlines.Add(new Run
         {
-            Text = "Tip: put the camcorder in VCR (tape) mode. Only one program at a time can use it.",
+            Text = "提示：请将摄像机切换到 VCR（磁带）模式。同一时间只能有一个程序使用摄像机。",
         });
         text.Blocks.Add(tips);
 
         return new ContentDialog
         {
-            Title = "About WinDV",
+            Title = "关于 WinDV",
             Content = text,
-            CloseButtonText = "Close",
+            CloseButtonText = "关闭",
             DefaultButton = ContentDialogButton.Close,
         };
     }

@@ -54,7 +54,7 @@ public sealed partial class MainViewModel : ObservableObject
         PreviewMuted = settings.PreviewMuted;
         Timecode = FormatTimecode(-1);
         RecordedAt = StatusText = DeckText = DroppedText = ErrorMessage = SignalText = DiskText = FileFrameText = "";
-        ErrorTitle = "Something went wrong";
+        ErrorTitle = "发生错误";
         ErrorSeverity = InfoBarSeverity.Error;
         UpdateTitle = "";
         UpdateUri = new Uri(Views.AboutDialog.ProjectUrl);
@@ -351,7 +351,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (force)
             {
-                UpdateCheckStatus = "Couldn't reach GitHub. Try again later.";
+                UpdateCheckStatus = "无法连接到 GitHub，请稍后重试。";
             }
 
             return; // no answer: ask again next time
@@ -362,8 +362,8 @@ public sealed partial class MainViewModel : ObservableObject
         if (force)
         {
             UpdateCheckStatus = result.Outcome == UpdateCheckOutcome.Available
-                ? $"WinDV {UpdateChecker.NewerThanCurrent(result.Tag)?.ToString(3)} is available."
-                : "You're up to date.";
+                ? $"WinDV {UpdateChecker.NewerThanCurrent(result.Tag)?.ToString(3)} 已发布。"
+                : "当前已是最新版本。";
         }
 
         ShowKnownUpdate();
@@ -390,7 +390,7 @@ public sealed partial class MainViewModel : ObservableObject
                 : null;
             if (result.Outcome != UpdateCheckOutcome.Available || asset is null)
             {
-                UpdateInstallError = "Couldn't find a matching update to download. Use the link below instead.";
+                UpdateInstallError = "找不到匹配的更新文件，请使用下方链接前往发布页面。";
                 return;
             }
 
@@ -407,7 +407,7 @@ public sealed partial class MainViewModel : ObservableObject
                                       or OperationCanceledException)
         {
             UpdateInstaller.TryDeleteFile(installerPath);
-            UpdateInstallError = "Couldn't download or run the update. Use the link below instead.";
+            UpdateInstallError = "无法下载或运行更新，请使用下方链接前往发布页面。";
         }
         finally
         {
@@ -426,7 +426,7 @@ public sealed partial class MainViewModel : ObservableObject
             return;
         }
 
-        UpdateTitle = $"WinDV {newer.ToString(3)} is available";
+        UpdateTitle = $"WinDV {newer.ToString(3)} 已发布";
         UpdateUri = UpdateChecker.ReleasePage(tag);
         HasUpdate = true;
     }
@@ -515,15 +515,13 @@ public sealed partial class MainViewModel : ObservableObject
 
         string message = state switch
         {
-            EngineState.Capturing => "The capture was stopped and the file saved. Turn the camcorder back on " +
-                                     "and WinDV reconnects by itself; then press REC to carry on.",
-            EngineState.Recording => "Recording to tape was stopped. Turn the camcorder back on, then press Play " +
-                                     "to record again.",
-            _ when IsCaptureTool => "Turn it back on and WinDV reconnects by itself.",
-            _ => "Turn it back on before recording to tape.",
+            EngineState.Capturing => "采集已停止，文件已保存。请重新开启摄像机，WinDV 会自动重新连接；然后按 REC 继续采集。",
+            EngineState.Recording => "磁带录制已停止。请重新开启摄像机，然后按播放键重新录制。",
+            _ when IsCaptureTool => "重新开启摄像机后，WinDV 会自动重新连接。",
+            _ => "重新开启摄像机后即可录制到磁带。",
         };
         bool interrupted = state is EngineState.Capturing or EngineState.Recording;
-        ShowMessage("The camcorder was disconnected", message,
+        ShowMessage("摄像机已断开连接", message,
             interrupted ? InfoBarSeverity.Warning : InfoBarSeverity.Informational);
     }
 
@@ -617,7 +615,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     // ------------------------------------------------------------------ Pipeline
 
-    private DvEngine Engine => _engine ?? throw new EngineException("The DV engine is not running.");
+    private DvEngine Engine => _engine ?? throw new EngineException("DV 引擎尚未运行。");
 
     // "InitVideo": capture shows the live picture straight away; record waits
     // until files are chosen and Play is pressed.
@@ -627,7 +625,7 @@ public sealed partial class MainViewModel : ObservableObject
         _waitingForDevice = false;
         if (IsCaptureTool)
         {
-            StatusText = "Connecting to the camcorder...";
+            StatusText = "正在连接摄像机…";
             try
             {
                 await BuildCaptureAsync();
@@ -651,7 +649,7 @@ public sealed partial class MainViewModel : ObservableObject
         ApplyOptions();
         if (string.IsNullOrWhiteSpace(CaptureDevice))
         {
-            throw new EngineException("Choose a DV device first.");
+            throw new EngineException("请先选择 DV 设备。");
         }
 
         await Engine.BuildCaptureAsync(CaptureDevice);
@@ -662,7 +660,7 @@ public sealed partial class MainViewModel : ObservableObject
         string fileBase = CaptureFile.Trim();
         if (fileBase.Length == 0)
         {
-            throw new EngineException("Choose where to save the capture first.");
+            throw new EngineException("请先选择采集文件的保存位置。");
         }
 
         if (_settings.DeckControl && CanControlDeckNow() && !IsTapeMoving())
@@ -678,12 +676,12 @@ public sealed partial class MainViewModel : ObservableObject
         ApplyOptions();
         if (string.IsNullOrWhiteSpace(RecordFiles))
         {
-            throw new EngineException("Choose the AVI files to record first.");
+            throw new EngineException("请先选择要录制的 AVI 文件。");
         }
 
         if (string.IsNullOrWhiteSpace(RecordDevice))
         {
-            throw new EngineException("Choose a DV device first.");
+            throw new EngineException("请先选择 DV 设备。");
         }
 
         string list = $"{_settings.AviPrefix}|{RecordFiles}|{_settings.AviSuffix}";
@@ -759,7 +757,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     private void ShowError(string message) =>
-        ShowMessage("Something went wrong", message, InfoBarSeverity.Error);
+        ShowMessage("发生错误", message, InfoBarSeverity.Error);
 
     private void ShowMessage(string title, string message, InfoBarSeverity severity)
     {
@@ -776,13 +774,11 @@ public sealed partial class MainViewModel : ObservableObject
         switch (reason)
         {
             case StopReason.SignalLost:
-                ShowMessage("Capture finished", $"No video arrived for {_settings.SignalLossSeconds} seconds " +
-                    "(end of the tape?), so the capture was stopped and the file saved.", InfoBarSeverity.Informational);
+                ShowMessage("采集已完成", $"连续 {_settings.SignalLossSeconds} 秒未收到视频（磁带内容是否已结束？），因此采集已停止并保存文件。", InfoBarSeverity.Informational);
                 break;
             case StopReason.DiskFull:
-                ShowMessage("Capture stopped: the disk is almost full",
-                    "The capture was stopped and the file saved before the disk filled up. Free up some space, " +
-                    "or choose another drive, then press REC to continue.", InfoBarSeverity.Warning);
+                ShowMessage("采集已停止：磁盘空间不足",
+                    "磁盘空间耗尽前，采集已停止并保存文件。请释放一些空间或选择其他磁盘，然后按 REC 继续。", InfoBarSeverity.Warning);
                 break;
         }
     }
@@ -815,7 +811,7 @@ public sealed partial class MainViewModel : ObservableObject
             ? DateTimeOffset.FromUnixTimeSeconds(s.DvTime).ToLocalTime().ToString("G")
             : "";
         DeckText = s.State == EngineState.Idle ? "" : DeckModeText(s);
-        DroppedText = s.State == EngineState.Capturing && s.Dropped > 0 ? $"{s.Dropped} dropped" : "";
+        DroppedText = s.State == EngineState.Capturing && s.Dropped > 0 ? $"丢帧：{s.Dropped}" : "";
         IsQueueVisible = s.State is EngineState.Capturing or EngineState.Recording or EngineState.RecordPaused;
         QueueFill = s.QueueCapacity > 0 ? 100.0 * s.QueueLoad / s.QueueCapacity : 0;
         UpdateFileFrameProgress(s);
@@ -855,18 +851,18 @@ public sealed partial class MainViewModel : ObservableObject
 
         int max = _settings.MaxAviFrames;
         FileFrameFill = 100.0 * Math.Min(s.FileFrameCount, max) / max;
-        string text = $"{s.FileFrameCount:N0} / {max:N0}";
+        string text = $"{s.FileFrameCount:N0} / {max:N0} 帧";
         if (s.Counter > 0)
         {
             double ticksPerFrame = (double)s.Time / s.Counter;
             long remainingFrames = Math.Max(0, max - s.FileFrameCount);
-            text += $" · ~{FormatFileEta(TimeSpan.FromTicks((long)(ticksPerFrame * remainingFrames)))} left";
+            text += $" · 约剩余 {FormatFileEta(TimeSpan.FromTicks((long)(ticksPerFrame * remainingFrames)))}";
         }
         FileFrameText = text;
     }
 
     private static string FormatFileEta(TimeSpan t) =>
-        t.TotalHours >= 1 ? $"{(int)t.TotalHours}h {t.Minutes}m" : $"{t.Minutes}m {t.Seconds}s";
+        t.TotalHours >= 1 ? $"{(int)t.TotalHours} 小时 {t.Minutes} 分钟" : $"{t.Minutes} 分钟 {t.Seconds} 秒";
 
     private int _lastFrames;
     private long _lastFrameTick;
@@ -884,26 +880,26 @@ public sealed partial class MainViewModel : ObservableObject
         }
         bool live = s.State != EngineState.Idle;
         HasSignal = live && s.FramesReceived > 0 && now - _lastFrameTick < 1000;
-        SignalText = !live ? "" : HasSignal ? "Signal" : "No signal";
+        SignalText = !live ? "" : HasSignal ? "有信号" : "无信号";
     }
 
     private string StateText(EngineState state, StopReason reason) => state switch
     {
-        EngineState.CapturePaused => "Live. Press REC to capture.",
-        EngineState.Capturing => "Capturing to disk",
-        EngineState.RecordPaused => "Ready. Press Play to record to tape.",
-        EngineState.Recording => "Recording to tape",
+        EngineState.CapturePaused => "实时预览中。按 REC 开始采集。",
+        EngineState.Capturing => "正在采集到磁盘",
+        EngineState.RecordPaused => "已就绪。按播放键录制到磁带。",
+        EngineState.Recording => "正在录制到磁带",
         EngineState.Finished => reason switch
         {
-            StopReason.Duration => "Finished: captured the requested length",
-            StopReason.EndOfFiles => "Finished: all files recorded to tape",
-            StopReason.SignalLost => "Finished: the signal ended",
-            StopReason.DiskFull => "Stopped: the disk is almost full",
-            _ => "Finished",
+            StopReason.Duration => "已完成：达到指定采集时长",
+            StopReason.EndOfFiles => "已完成：所有文件均已录制到磁带",
+            StopReason.SignalLost => "已完成：信号已中断",
+            StopReason.DiskFull => "已停止：磁盘空间不足",
+            _ => "已完成",
         },
-        _ when !IsCaptureTool => "Choose AVI files, then press Play to record them to tape.",
-        _ when _waitingForDevice => "Not connected. Turn the camcorder on in VTR (playback) mode.",
-        _ => "Not connected",
+        _ when !IsCaptureTool => "选择 AVI 文件，然后按播放键将其录制到磁带。",
+        _ when _waitingForDevice => "未连接。请将摄像机开启并切换到 VTR（播放）模式。",
+        _ => "未连接",
     };
 
     private EngineState _lastState;
@@ -939,7 +935,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         double bytesPerSecond = DvBytesPerSecond / Math.Max(_settings.EveryNth, 1);
         var left = TimeSpan.FromSeconds(Math.Max(0, (free.Value - ReserveBytes) / bytesPerSecond));
-        DiskText = $"{FormatBytes(free.Value)} free, {FormatDuration(left)} of DV";
+        DiskText = $"可用 {FormatBytes(free.Value)}，约可存储 {FormatDuration(left)} 的 DV 视频";
         IsDiskLow = left < TimeSpan.FromMinutes(15);
     }
 
@@ -980,26 +976,26 @@ public sealed partial class MainViewModel : ObservableObject
     };
 
     private static string FormatDuration(TimeSpan span) =>
-        span.TotalHours >= 1 ? $"about {span.TotalHours:0} h" : $"about {Math.Floor(span.TotalMinutes):0} min";
+        span.TotalHours >= 1 ? $"约 {span.TotalHours:0} 小时" : $"约 {Math.Floor(span.TotalMinutes):0} 分钟";
 
     private static string DeckModeText(EngineStatus s)
     {
         if (!s.CanControlDeck)
         {
-            return "No deck control";
+            return "无磁带机控制";
         }
 
         return s.DeckMode switch
         {
-            DeckMode.Stopped => "Stopped",
-            DeckMode.Playing => "Playing",
-            DeckMode.Paused => "Paused",
-            DeckMode.FastForward => "Fast forward",
-            DeckMode.Rewind => "Rewind",
-            DeckMode.CueForward => "Cue forward",
-            DeckMode.CueReverse => "Cue reverse",
-            DeckMode.Recording => "Recording",
-            DeckMode.RecordPaused => "Record pause",
+            DeckMode.Stopped => "已停止",
+            DeckMode.Playing => "播放中",
+            DeckMode.Paused => "已暂停",
+            DeckMode.FastForward => "快进",
+            DeckMode.Rewind => "倒带",
+            DeckMode.CueForward => "正向搜寻",
+            DeckMode.CueReverse => "反向搜寻",
+            DeckMode.Recording => "录制中",
+            DeckMode.RecordPaused => "录制暂停",
             _ => "",
         };
     }

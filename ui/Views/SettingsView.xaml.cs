@@ -103,7 +103,7 @@ public sealed partial class SettingsView : UserControl
         }
 
         CheckNowButton.IsEnabled = false;
-        UpdateCheckStatusText.Text = "Checking…";
+        UpdateCheckStatusText.Text = "正在检查…";
         await _viewModel.CheckForUpdatesAsync(force: true);
         UpdateCheckStatusText.Text = _viewModel.UpdateCheckStatus;
         CheckNowButton.IsEnabled = true;
@@ -127,13 +127,13 @@ public sealed partial class SettingsView : UserControl
 
         double frames = MaxFramesBox.Value;
         MaxFramesEstimateText.Text =
-            $"~{FormatEstimate(frames / PalFps)} at PAL (25 fps) · ~{FormatEstimate(frames / NtscFps)} at NTSC (29.97 fps)";
+            $"PAL (25 fps)：约 {FormatEstimate(frames / PalFps)} · NTSC (29.97 fps)：约 {FormatEstimate(frames / NtscFps)}";
     }
 
     private static string FormatEstimate(double seconds)
     {
         var t = TimeSpan.FromSeconds(seconds);
-        return t.TotalHours >= 1 ? $"{(int)t.TotalHours}h {t.Minutes}m" : $"{t.Minutes}m {t.Seconds}s";
+        return t.TotalHours >= 1 ? $"{(int)t.TotalHours} 小时 {t.Minutes} 分钟" : $"{t.Minutes} 分钟 {t.Seconds} 秒";
     }
 
     // Shows what a capture file name looks like with these settings.
@@ -142,7 +142,7 @@ public sealed partial class SettingsView : UserControl
         string format = CurrentFormat;
         if (!DvEngine.IsValidTimeFormat(format))
         {
-            ExampleText.Text = "(the date format has an invalid % code)";
+            ExampleText.Text = "（日期格式包含无效的 % 代码）";
             return;
         }
         string example = "capture";
@@ -171,7 +171,7 @@ public sealed partial class SettingsView : UserControl
         string format = CurrentFormat;
         if (!DvEngine.IsValidTimeFormat(format))
         {
-            ValidationText.Text = "The date format has an invalid % code.";
+            ValidationText.Text = "日期格式包含无效的 % 代码。";
             return;
         }
 
