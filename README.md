@@ -1,6 +1,8 @@
 # WinDV 2
 
 [![Build](https://github.com/mak0t0san/WinDV2/actions/workflows/build.yml/badge.svg)](https://github.com/mak0t0san/WinDV2/actions/workflows/build.yml)
+## 前情提要
+我利用AI翻译，将WinDV2进行了汉化，除此之外与原版无区别
 
 A small Windows tool for moving DV video between a camcorder and disk over FireWire
 (IEEE 1394):
